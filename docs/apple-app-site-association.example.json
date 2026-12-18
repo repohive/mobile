@@ -1,0 +1,18 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.com.repohive.app"],
+        "components": [
+          {
+            "/": "/*",
+            "comment": "Open every control-plane path in the RepoHive app."
+          }
+        ]
+      }
+    ]
+  },
+  "webcredentials": {
+    "apps": ["TEAMID.com.repohive.app"]
+  }
+}

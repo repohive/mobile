@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  ci:
+    name: Typecheck, Lint, Test & Expo Config
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Validate Expo config
+        run: npx expo config --type public --json > /dev/null
+
+      - name: Verify brand assets
+        run: |
+          node -e '
+            const fs = require("fs");
+            const expected = {
+              "assets/icon.png": [1024, 1024],
+              "assets/adaptive-icon.png": [1024, 1024],
+              "assets/splash-icon.png": [512, 512],
+              "assets/favicon.png": [64, 64],
+            };
+            for (const [file, [w, h]] of Object.entries(expected)) {
+              const buf = fs.readFileSync(file);
+              if (buf.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a") throw new Error(file + " is not a PNG");
+              const width = buf.readUInt32BE(16);
+              const height = buf.readUInt32BE(20);
+              if (width !== w || height !== h) throw new Error(file + " is " + width + "x" + height);
+              console.log(file, width + "x" + height, "ok");
+            }
+          '
