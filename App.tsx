@@ -6,6 +6,7 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
 import { LoadingOverlay } from "./src/components/LoadingOverlay";
 import { PlatformWebView, PlatformWebViewHandle } from "./src/components/PlatformWebView";
+import { configureNotifications, useNotificationDeepLinks } from "./src/notifications";
 import { colors } from "./src/theme";
 import { useDeepLinks } from "./src/useDeepLinks";
 
@@ -16,7 +17,8 @@ SplashScreen.preventAutoHideAsync().catch(() => undefined);
 const LOADER_TIMEOUT_MS = 12_000;
 
 export default function App() {
-  const { url } = useDeepLinks();
+  const { url: deepLinkUrl } = useDeepLinks();
+  const [notificationUrl, setNotificationUrl] = useState<string | null>(null);
   const [firstPaint, setFirstPaint] = useState(false);
   const [overlayMounted, setOverlayMounted] = useState(true);
   const webView = useRef<PlatformWebViewHandle>(null);
@@ -25,6 +27,7 @@ export default function App() {
     // The overlay uses the same alabaster background and mark as the native
     // splash, so the hand-off is seamless.
     SplashScreen.hideAsync().catch(() => undefined);
+    configureNotifications().catch(() => undefined);
   }, []);
 
   useEffect(() => {
@@ -32,16 +35,25 @@ export default function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  const handleNotificationNavigate = useCallback((targetUrl: string) => {
+    setNotificationUrl(targetUrl);
+    webView.current?.navigate(targetUrl);
+  }, []);
+
+  useNotificationDeepLinks(handleNotificationNavigate);
+
   const onFirstPaint = useCallback(() => setFirstPaint(true), []);
   const onOverlayHidden = useCallback(() => setOverlayMounted(false), []);
+
+  const activeUrl = notificationUrl ?? deepLinkUrl;
 
   return (
     <SafeAreaProvider>
       <View style={styles.root}>
         <StatusBar style="dark" backgroundColor={colors.paper} />
         <SafeAreaView style={styles.safeArea} edges={["top", "left", "right"]}>
-          {url ? (
-            <PlatformWebView ref={webView} initialUrl={url} onFirstPaint={onFirstPaint} />
+          {activeUrl ? (
+            <PlatformWebView ref={webView} initialUrl={activeUrl} onFirstPaint={onFirstPaint} />
           ) : null}
         </SafeAreaView>
         {overlayMounted ? (

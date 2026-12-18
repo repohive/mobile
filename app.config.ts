@@ -2,6 +2,7 @@ import type { ConfigContext, ExpoConfig } from "expo/config";
 
 const PAPER = "#F7F5F0";
 const OBSIDIAN = "#181816";
+const VERMILION = "#C23E1B";
 const PLATFORM_HOST = "platform.repohive.stashdev.com";
 
 export default ({ config }: ConfigContext): ExpoConfig => ({
@@ -14,7 +15,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   icon: "./assets/icon.png",
   userInterfaceStyle: "light",
   backgroundColor: PAPER,
-  primaryColor: "#C23E1B",
+  primaryColor: VERMILION,
   newArchEnabled: true,
   ios: {
     supportsTablet: true,
@@ -67,7 +68,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       },
     ],
     "expo-web-browser",
-    "expo-notifications",
+    [
+      "expo-notifications",
+      {
+        icon: "./assets/icon.png",
+        color: VERMILION,
+        defaultChannel: "runs",
+      },
+    ],
   ],
   extra: {
     platformUrl: `https://${PLATFORM_HOST}`,

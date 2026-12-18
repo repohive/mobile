@@ -41,6 +41,17 @@ describe("parseBridgeMessage: valid messages", () => {
       url: "https://docs.repohive.stashdev.com",
     });
     expect(ok('{"type":"PUSH_REGISTER_REQUEST"}')).toEqual({ type: "PUSH_REGISTER_REQUEST" });
+    expect(ok('{"type":"LOCAL_NOTIFICATION_TEST"}')).toEqual({ type: "LOCAL_NOTIFICATION_TEST" });
+    expect(
+      ok(
+        '{"type":"LOCAL_NOTIFICATION_TEST","title":"Test","body":"Hello","route":"/dashboard/approvals"}',
+      ),
+    ).toEqual({
+      type: "LOCAL_NOTIFICATION_TEST",
+      title: "Test",
+      body: "Hello",
+      route: "/dashboard/approvals",
+    });
   });
 
   it("ignores unknown extra fields", () => {
@@ -68,6 +79,8 @@ describe("parseBridgeMessage: invalid payloads", () => {
     ["open external file url", '{"type":"OPEN_EXTERNAL","url":"file:///etc/passwd"}'],
     ["open external with credentials", '{"type":"OPEN_EXTERNAL","url":"https://a:b@example.com"}'],
     ["open external intent", '{"type":"OPEN_EXTERNAL","url":"intent://scan"}'],
+    ["local notification traversal route", '{"type":"LOCAL_NOTIFICATION_TEST","route":"/dashboard/../x"}'],
+    ["local notification protocol-relative route", '{"type":"LOCAL_NOTIFICATION_TEST","route":"//evil.com"}'],
   ])("rejects %s", (_label, raw) => {
     expect(parseBridgeMessage(raw).ok).toBe(false);
   });

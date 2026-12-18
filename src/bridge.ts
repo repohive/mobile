@@ -21,7 +21,8 @@ export type BridgeMessage =
   | { type: "HAPTIC"; style: HapticStyle }
   | { type: "SHARE"; title?: string; message?: string; url?: string }
   | { type: "OPEN_EXTERNAL"; url: string }
-  | { type: "PUSH_REGISTER_REQUEST" };
+  | { type: "PUSH_REGISTER_REQUEST" }
+  | { type: "LOCAL_NOTIFICATION_TEST"; title?: string; body?: string; route?: string };
 
 export type BridgeParseResult =
   | { ok: true; message: BridgeMessage }
@@ -49,6 +50,10 @@ function isHttpUrl(value: unknown): value is string {
   } catch {
     return false;
   }
+}
+
+function isSafeRoute(value: string): boolean {
+  return value.startsWith("/") && !value.startsWith("//") && !value.includes("..");
 }
 
 /** Parse and validate a raw `postMessage` payload. Never throws. */
@@ -99,6 +104,23 @@ export function parseBridgeMessage(raw: unknown): BridgeParseResult {
 
     case "PUSH_REGISTER_REQUEST":
       return { ok: true, message: { type: "PUSH_REGISTER_REQUEST" } };
+
+    case "LOCAL_NOTIFICATION_TEST": {
+      const title = optionalString(data.title, MAX_TEXT_LENGTH);
+      const body = optionalString(data.body, MAX_TEXT_LENGTH);
+      const route = optionalString(data.route, MAX_URL_LENGTH);
+      if (title === null || body === null || route === null) {
+        return { ok: false, error: "invalid local notification fields" };
+      }
+      if (route !== undefined && !isSafeRoute(route)) {
+        return { ok: false, error: "invalid notification route" };
+      }
+      const msg: BridgeMessage = { type: "LOCAL_NOTIFICATION_TEST" };
+      if (title !== undefined) msg.title = title;
+      if (body !== undefined) msg.body = body;
+      if (route !== undefined) msg.route = route;
+      return { ok: true, message: msg };
+    }
 
     default:
       return { ok: false, error: `unknown message type: ${data.type.slice(0, 40)}` };

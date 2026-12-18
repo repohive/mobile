@@ -67,6 +67,14 @@ export const PlatformWebView = forwardRef<PlatformWebViewHandle, Props>(function
     setSourceKey((key) => key + 1);
   }, []);
 
+  const dispatchWebEvent = useCallback((eventName: string, detail: Record<string, unknown>) => {
+    if (!webViewRef.current) return;
+    const payload = JSON.stringify(detail);
+    webViewRef.current.injectJavaScript(
+      `window.dispatchEvent(new CustomEvent(${JSON.stringify(eventName)}, { detail: ${payload} })); true;`,
+    );
+  }, []);
+
   useImperativeHandle(
     ref,
     () => ({
@@ -153,17 +161,27 @@ export const PlatformWebView = forwardRef<PlatformWebViewHandle, Props>(function
       if (result.message.type === "READY") signalFirstPaint();
       handleBridgeMessage(result.message, {
         onReady: signalFirstPaint,
-        onPushToken: (token) => {
-          if (!token || !webViewRef.current) return;
-          // Deliver the token back to the web app so it can register the device.
-          const payload = JSON.stringify({ type: "PUSH_TOKEN", token });
-          webViewRef.current.injectJavaScript(
-            `window.dispatchEvent(new CustomEvent("repohive:push-token", { detail: ${payload} })); true;`,
-          );
+        onPushToken: (pushResult) => {
+          dispatchWebEvent("repohive:push-token", {
+            type: "PUSH_TOKEN",
+            ...pushResult,
+          });
+        },
+        onShareResult: (shareResult) => {
+          dispatchWebEvent("repohive:share-result", {
+            type: "SHARE_RESULT",
+            ...shareResult,
+          });
+        },
+        onLocalNotificationResult: (notifResult) => {
+          dispatchWebEvent("repohive:local-notification-result", {
+            type: "LOCAL_NOTIFICATION_RESULT",
+            ...notifResult,
+          });
         },
       }).catch((err) => console.warn("[repohive] bridge handler failed", err));
     },
-    [signalFirstPaint],
+    [dispatchWebEvent, signalFirstPaint],
   );
 
   const onError = useCallback(
