@@ -1,11 +1,21 @@
 <div align="center">
-  <img src="assets/splash-icon.png" width="96" alt="RepoHive honeycomb mark" />
+  <picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="assets/banner-light.svg" />
+  <img alt="RepoHive — Autonomous multi-bot GitHub repository maintenance" src="assets/banner-light.svg" width="560" />
+</picture>
   <h1>RepoHive Mobile</h1>
   <p><strong>Expo + React Native mobile shell for the RepoHive control plane.</strong></p>
   <p>
-    <a href="https://platform.repohive.stashdev.com">Control Plane</a> •
-    <a href="https://repohive.stashdev.com">Website</a> •
-    <a href="https://docs.repohive.stashdev.com">Documentation</a>
+    <a href="https://github.com/repohive/mobile/actions"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/repohive/mobile/ci.yml?branch=main&style=flat-square&label=CI&labelColor=181816" /></a>
+    <a href="https://github.com/repohive/mobile/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-181816?style=flat-square&labelColor=181816" /></a>
+    <a href="https://github.com/apps/repohive"><img alt="RepoHive GitHub App" src="https://img.shields.io/badge/GitHub%20App-RepoHive-181816?style=flat-square&logo=github&logoColor=F7F5F0" /></a>
+  </p>
+  <p>
+    <a href="https://repohive.stashdev.com">Website</a> &nbsp;•&nbsp;
+    <a href="https://platform.repohive.stashdev.com">Platform</a> &nbsp;•&nbsp;
+    <a href="https://docs.repohive.stashdev.com">Docs</a> &nbsp;•&nbsp;
+    <a href="https://github.com/apps/repohive">GitHub App</a>
   </p>
 </div>
 

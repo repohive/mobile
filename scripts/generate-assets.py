@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Render RepoHive mobile brand assets from the geometric honeycomb BrandMark.
+"""Render RepoHive mobile brand assets from the 7-facet geometric BrandMark.
 
 Geometry mirrors site/platform src/components/BrandMark.tsx (viewBox 0 0 32 32):
-three outlined hexagons in alabaster on an obsidian rounded tile, with a
+six obsidian outer wedge facets around a vermilion hexagonal core, with a
 vermilion centre hexagon. Rendered at 4x supersampling for crisp edges.
 
 Usage: python3 scripts/generate-assets.py
