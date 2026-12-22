@@ -52,3 +52,29 @@ jobs:
               console.log(file, width + "x" + height, "ok");
             }
           '
+
+      - name: Verify native-only dependency and palette parity
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+          import { readFileSync } from "node:fs";
+          import { colors } from "@repohive/tokens/native";
+          const receipt = JSON.parse(readFileSync(".repohive-release.json"));
+          const lock = JSON.parse(readFileSync("package-lock.json"));
+          const names = Object.keys(lock.packages).filter(name => name.includes("node_modules/@repohive/"));
+          assert.deepEqual(names, ["node_modules/@repohive/tokens"]);
+          assert.deepEqual(receipt.versions, { "@repohive/tokens": lock.packages[names[0]].version });
+          assert.deepEqual(colors, {
+            paper: "#F7F5F0", surface: "#FFFFFF", stone: "#EFECE4", border: "#DDD8CC",
+            borderStrong: "#C6BFB0", ink: "#141413", inkMuted: "#52514C", obsidian: "#181816",
+            accent: "#C23E1B", accentHover: "#A63315", ok: "#0F766E", warn: "#B45309",
+          });
+          NODE
+
+      - name: Smoke-test Metro resolution on both native platforms
+        env:
+          EXPO_NO_TELEMETRY: '1'
+        run: |
+          for platform in android ios; do
+            ./node_modules/.bin/expo export --platform "$platform" --output-dir "$RUNNER_TEMP/$platform" --max-workers 2
+          done
