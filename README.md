@@ -167,6 +167,19 @@ Until those files are hosted, `repohive://` links still work, and https links op
 
 `.github/workflows/ci.yml` runs on pushes and pull requests to `main`: `npm ci`, typecheck, lint, unit tests, `expo config` validation, and a check that the brand PNGs exist at the expected sizes.
 
+
+## Where Mobile fits
+
+Mobile is a native shell around the RepoHive console, hosted or self-hosted through the same platform origin configured in `src/config.ts`. It uses `@repohive/tokens@0.1.1` from the shared libraries in [`repohive/libs`](https://github.com/repohive/libs). Bot setup, slash commands, plans, and billing are handled by the console and [`repohive/core`](https://github.com/repohive/core).
+
+## Prerequisites
+
+Node.js 22, npm, and Expo Go or a development build on iOS or Android. EAS builds use the profiles in `eas.json`.
+
+## Related repositories
+
+[`repohive/platform`](https://github.com/repohive/platform) · [`repohive/core`](https://github.com/repohive/core) · [`repohive/docs`](https://github.com/repohive/docs) · [organization profile](https://github.com/repohive)
+
 ## License
 
 [MIT](LICENSE) © 2026 RepoHive
