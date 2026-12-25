@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "releaseId": "rh-initial-0.1.0",
+  "releaseId": "rh-0e234590-4c9c-4038-a5af-62102f6374a9",
   "versions": {
-    "@repohive/tokens": "0.1.0"
+    "@repohive/tokens": "0.1.1"
   },
   "files": {},
   "registry": "https://registry.npmjs.org",
-  "sourceCommit": "8bdbf3b401ee5265cdebef94ea96fb89ee140d18"
+  "sourceCommit": "d6d2641d5cc2f531e873bb2be281effd555e6fd5"
 }

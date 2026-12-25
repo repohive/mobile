@@ -14,7 +14,7 @@
     "assets": "python3 scripts/generate-assets.py"
   },
   "dependencies": {
-    "@repohive/tokens": "0.1.0",
+    "@repohive/tokens": "0.1.1",
     "expo": "~54.0.36",
     "expo-constants": "~18.0.14",
     "expo-haptics": "~15.0.8",
