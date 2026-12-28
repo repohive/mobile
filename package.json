@@ -42,5 +42,9 @@
   },
   "private": true,
   "license": "MIT",
-  "description": "Expo + React Native mobile shell for RepoHive"
+  "description": "Expo + React Native mobile shell for RepoHive",
+  "overrides": {
+    "tar": "^7.5.11",
+    "image-size": "^2.0.2"
+  }
 }
